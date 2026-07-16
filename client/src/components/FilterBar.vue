@@ -102,16 +102,17 @@ export default {
 
 <style scoped>
 .filters-bar {
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
   padding: 0.75rem 0;
   position: sticky;
-  top: 70px;
+  /* Top nav removed — stick to the top of the content column */
+  top: 0;
   z-index: 90;
 }
 
 .filters-container {
-  max-width: 1600px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 2rem;
   display: flex;
@@ -124,6 +125,10 @@ export default {
   align-items: center;
   gap: 1rem;
   flex: 1;
+  /* Wrap filter groups onto multiple rows instead of forcing a single fixed-width
+     row: without this the 4 groups + reset button overflow the content column
+     (and the whole page) once the sidebar collapses and the column narrows. */
+  flex-wrap: wrap;
 }
 
 .filter-group {
@@ -135,17 +140,17 @@ export default {
 .filter-group label {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--muted);
   white-space: nowrap;
 }
 
 .filter-select {
   padding: 0.4rem 0.75rem;
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 0.813rem;
-  color: #0f172a;
-  background: white;
+  color: var(--ink);
+  background: var(--surface);
   cursor: pointer;
   transition: all 0.2s;
   font-weight: 500;
@@ -158,8 +163,9 @@ export default {
 
 .filter-select:focus {
   outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  /* Interactive focus → amber accent */
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
 .reset-filters-btn {
@@ -167,19 +173,19 @@ export default {
   align-items: center;
   justify-content: center;
   padding: 0.4rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  color: #64748b;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
   cursor: pointer;
   transition: all 0.2s;
   flex-shrink: 0;
 }
 
 .reset-filters-btn:hover:not(:disabled) {
-  background: #f8fafc;
+  background: var(--bg);
   border-color: #cbd5e1;
-  color: #0f172a;
+  color: var(--ink);
 }
 
 .reset-filters-btn:disabled {
@@ -190,5 +196,28 @@ export default {
 .reset-filters-btn svg {
   width: 18px;
   height: 18px;
+}
+
+/* Matches the sidebar's collapse breakpoint: once the sidebar is in its
+   64px icon rail the content column narrows, so tighten the container padding
+   to give the wrapping filter groups more usable width. */
+@media (max-width: 1024px) {
+  .filters-container {
+    padding: 0 1rem;
+  }
+}
+
+/* On phones a single filter group is wider than the viewport, so stack each
+   group full-width and let its select grow to fill (min-width:0 lets the
+   select shrink below its 140px min so it never overflows the column). */
+@media (max-width: 600px) {
+  .filter-group {
+    width: 100%;
+  }
+
+  .filter-select {
+    flex: 1;
+    min-width: 0;
+  }
 }
 </style>
